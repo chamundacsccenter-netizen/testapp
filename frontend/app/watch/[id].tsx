@@ -27,7 +27,6 @@ export default function WatchContent() {
 
   const loadContent = async () => {
     try {
-      // First check if purchased
       const purchaseCheck = await api.get(`/purchase/check/${id}`);
       
       if (!purchaseCheck.data.purchased) {
@@ -37,7 +36,6 @@ export default function WatchContent() {
         return;
       }
 
-      // Load content details
       const response = await api.get(`/content/${id}`);
       setContent(response.data);
     } catch (error) {
@@ -95,7 +93,7 @@ export default function WatchContent() {
             colors={['#8B5CF6', '#7C3AED']}
             style={styles.iconGradient}
           >
-            <Ionicons name=\"paper-plane\" size={64} color=\"#FFFFFF\" />
+            <Ionicons name="paper-plane" size={64} color="#FFFFFF" />
           </LinearGradient>
         </View>
 
@@ -104,15 +102,15 @@ export default function WatchContent() {
 
         <View style={styles.infoCard}>
           <View style={styles.infoRow}>
-            <Ionicons name=\"people\" size={24} color=\"#8B5CF6\" />
+            <Ionicons name="people" size={24} color="#8B5CF6" />
             <Text style={styles.infoText}>{content.memberCount}+ Members</Text>
           </View>
           <View style={styles.infoRow}>
-            <Ionicons name=\"checkmark-circle\" size={24} color=\"#10B981\" />
+            <Ionicons name="checkmark-circle" size={24} color="#10B981" />
             <Text style={styles.infoText}>Verified Group</Text>
           </View>
           <View style={styles.infoRow}>
-            <Ionicons name=\"lock-closed\" size={24} color=\"#8B5CF6\" />
+            <Ionicons name="lock-closed" size={24} color="#8B5CF6" />
             <Text style={styles.infoText}>Lifetime Access</Text>
           </View>
         </View>
@@ -125,9 +123,9 @@ export default function WatchContent() {
             </Text>
             <TouchableOpacity onPress={copyLink} style={styles.copyButton}>
               <Ionicons 
-                name={copied ? \"checkmark\" : \"copy\"} 
+                name={copied ? "checkmark" : "copy"} 
                 size={20} 
-                color={copied ? \"#10B981\" : \"#8B5CF6\"} 
+                color={copied ? "#10B981" : "#8B5CF6"} 
               />
             </TouchableOpacity>
           </View>
@@ -139,7 +137,7 @@ export default function WatchContent() {
             <View style={styles.stepNumber}>
               <Text style={styles.stepNumberText}>1</Text>
             </View>
-            <Text style={styles.stepText}>Tap the \"Join Telegram Group\" button below</Text>
+            <Text style={styles.stepText}>Tap the Join Telegram Group button below</Text>
           </View>
           <View style={styles.step}>
             <View style={styles.stepNumber}>
@@ -151,7 +149,7 @@ export default function WatchContent() {
             <View style={styles.stepNumber}>
               <Text style={styles.stepNumberText}>3</Text>
             </View>
-            <Text style={styles.stepText}>Click \"Join Group\" to get access</Text>
+            <Text style={styles.stepText}>Click Join Group to get access</Text>
           </View>
         </View>
       </View>
@@ -162,13 +160,13 @@ export default function WatchContent() {
             colors={['#8B5CF6', '#7C3AED']}
             style={styles.buttonGradient}
           >
-            <Ionicons name=\"paper-plane\" size={24} color=\"#FFFFFF\" />
+            <Ionicons name="paper-plane" size={24} color="#FFFFFF" />
             <Text style={styles.joinButtonText}>Join Telegram Group</Text>
           </LinearGradient>
         </TouchableOpacity>
 
         <View style={styles.securityNote}>
-          <Ionicons name=\"shield-checkmark\" size={16} color=\"#A78BFA\" />
+          <Ionicons name="shield-checkmark" size={16} color="#A78BFA" />
           <Text style={styles.securityText}>
             Secure • Verified • Lifetime Access
           </Text>
@@ -276,7 +274,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     color: '#FFFFFF',
-    fontFamily: 'monospace',
   },
   copyButton: {
     padding: 8,
