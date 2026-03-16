@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../store/authStore';
@@ -40,121 +41,164 @@ export default function Register() {
   };
 
   return (
-    <KeyboardAvoidingView 
-      style={styles.container} 
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    <LinearGradient
+      colors={['#1E1B4B', '#312E81', '#4C1D95']}
+      style={styles.container}
     >
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-            <Ionicons name="arrow-back" size={24} color="#111827" />
-          </TouchableOpacity>
-          <Text style={styles.title}>Create Account</Text>
-          <Text style={styles.subtitle}>Join ContentHub today</Text>
-        </View>
-
-        <View style={styles.form}>
-          <View style={styles.inputContainer}>
-            <Text style={styles.label}>Full Name</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="Enter your name"
-              value={name}
-              onChangeText={setName}
-            />
-          </View>
-
-          <View style={styles.inputContainer}>
-            <Text style={styles.label}>Email</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="Enter your email"
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-              autoCapitalize="none"
-            />
-          </View>
-
-          <View style={styles.inputContainer}>
-            <Text style={styles.label}>Password</Text>
-            <View style={styles.passwordContainer}>
-              <TextInput
-                style={styles.passwordInput}
-                placeholder="Enter your password"
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry={!showPassword}
-              />
-              <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                <Ionicons 
-                  name={showPassword ? "eye-off" : "eye"} 
-                  size={24} 
-                  color="#6B7280" 
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <View style={styles.inputContainer}>
-            <Text style={styles.label}>I want to...</Text>
-            <View style={styles.roleContainer}>
-              <TouchableOpacity 
-                style={[styles.roleButton, role === 'buyer' && styles.roleButtonActive]}
-                onPress={() => setRole('buyer')}
-              >
-                <Ionicons 
-                  name="cart" 
-                  size={24} 
-                  color={role === 'buyer' ? '#6366F1' : '#6B7280'} 
-                />
-                <Text style={[styles.roleText, role === 'buyer' && styles.roleTextActive]}>
-                  Buy Content
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity 
-                style={[styles.roleButton, role === 'creator' && styles.roleButtonActive]}
-                onPress={() => setRole('creator')}
-              >
-                <Ionicons 
-                  name="create" 
-                  size={24} 
-                  color={role === 'creator' ? '#6366F1' : '#6B7280'} 
-                />
-                <Text style={[styles.roleText, role === 'creator' && styles.roleTextActive]}>
-                  Sell Content
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <TouchableOpacity 
-            style={[styles.registerButton, loading && styles.registerButtonDisabled]}
-            onPress={handleRegister}
-            disabled={loading}
-          >
-            <Text style={styles.registerButtonText}>
-              {loading ? 'Creating Account...' : 'Create Account'}
-            </Text>
-          </TouchableOpacity>
-
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>Already have an account? </Text>
-            <TouchableOpacity onPress={() => router.push('/login')}>
-              <Text style={styles.footerLink}>Login</Text>
+      <KeyboardAvoidingView 
+        style={styles.keyboardView} 
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          <View style={styles.header}>
+            <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+              <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
             </TouchableOpacity>
+            
+            <View style={styles.iconContainer}>
+              <LinearGradient
+                colors={['#8B5CF6', '#7C3AED']}
+                style={styles.iconGradient}
+              >
+                <Ionicons name="person-add" size={40} color="#FFFFFF" />
+              </LinearGradient>
+            </View>
+            
+            <Text style={styles.title}>Create Account</Text>
+            <Text style={styles.subtitle}>Join TelePremium today</Text>
           </View>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+
+          <View style={styles.form}>
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Full Name</Text>
+              <View style={styles.inputWrapper}>
+                <Ionicons name="person" size={20} color="#A78BFA" style={styles.inputIcon} />
+                <TextInput
+                  style={styles.input}
+                  placeholder="Enter your name"
+                  placeholderTextColor="#9CA3AF"
+                  value={name}
+                  onChangeText={setName}
+                />
+              </View>
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Email</Text>
+              <View style={styles.inputWrapper}>
+                <Ionicons name="mail" size={20} color="#A78BFA" style={styles.inputIcon} />
+                <TextInput
+                  style={styles.input}
+                  placeholder="Enter your email"
+                  placeholderTextColor="#9CA3AF"
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                />
+              </View>
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Password</Text>
+              <View style={styles.inputWrapper}>
+                <Ionicons name="lock-closed" size={20} color="#A78BFA" style={styles.inputIcon} />
+                <TextInput
+                  style={styles.input}
+                  placeholder="Enter your password"
+                  placeholderTextColor="#9CA3AF"
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry={!showPassword}
+                />
+                <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
+                  <Ionicons 
+                    name={showPassword ? "eye-off" : "eye"} 
+                    size={20} 
+                    color="#A78BFA" 
+                  />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>I want to...</Text>
+              <View style={styles.roleContainer}>
+                <TouchableOpacity 
+                  style={[styles.roleButton, role === 'buyer' && styles.roleButtonActive]}
+                  onPress={() => setRole('buyer')}
+                >
+                  <LinearGradient
+                    colors={role === 'buyer' ? ['#8B5CF6', '#7C3AED'] : ['rgba(255,255,255,0.1)', 'rgba(255,255,255,0.1)']}
+                    style={styles.roleGradient}
+                  >
+                    <Ionicons 
+                      name="cart" 
+                      size={28} 
+                      color={role === 'buyer' ? '#FFFFFF' : '#A78BFA'} 
+                    />
+                    <Text style={[styles.roleText, role === 'buyer' && styles.roleTextActive]}>
+                      Buy Groups
+                    </Text>
+                  </LinearGradient>
+                </TouchableOpacity>
+
+                <TouchableOpacity 
+                  style={[styles.roleButton, role === 'creator' && styles.roleButtonActive]}
+                  onPress={() => setRole('creator')}
+                >
+                  <LinearGradient
+                    colors={role === 'creator' ? ['#8B5CF6', '#7C3AED'] : ['rgba(255,255,255,0.1)', 'rgba(255,255,255,0.1)']}
+                    style={styles.roleGradient}
+                  >
+                    <Ionicons 
+                      name="create" 
+                      size={28} 
+                      color={role === 'creator' ? '#FFFFFF' : '#A78BFA'} 
+                    />
+                    <Text style={[styles.roleText, role === 'creator' && styles.roleTextActive]}>
+                      Sell Groups
+                    </Text>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            <TouchableOpacity 
+              style={styles.registerButton}
+              onPress={handleRegister}
+              disabled={loading}
+            >
+              <LinearGradient
+                colors={loading ? ['#6B7280', '#4B5563'] : ['#8B5CF6', '#7C3AED']}
+                style={styles.buttonGradient}
+              >
+                <Text style={styles.registerButtonText}>
+                  {loading ? 'Creating Account...' : 'Create Account'}
+                </Text>
+                <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+              </LinearGradient>
+            </TouchableOpacity>
+
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Already have an account? </Text>
+              <TouchableOpacity onPress={() => router.push('/login')}>
+                <Text style={styles.footerLink}>Login</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+  },
+  keyboardView: {
+    flex: 1,
   },
   scrollContent: {
     flexGrow: 1,
@@ -163,23 +207,36 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   header: {
-    marginBottom: 40,
+    alignItems: 'center',
+    marginBottom: 32,
   },
   backButton: {
+    alignSelf: 'flex-start',
     marginBottom: 24,
+    padding: 8,
+  },
+  iconContainer: {
+    marginBottom: 24,
+  },
+  iconGradient: {
+    width: 80,
+    height: 80,
+    borderRadius: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#111827',
+    color: '#FFFFFF',
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: '#C4B5FD',
   },
   form: {
-    gap: 24,
+    gap: 20,
   },
   inputContainer: {
     gap: 8,
@@ -187,30 +244,28 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#111827',
+    color: '#E9D5FF',
   },
-  input: {
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    borderRadius: 12,
-    fontSize: 16,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-  },
-  passwordContainer: {
-    backgroundColor: '#FFFFFF',
+  inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: 'rgba(167,139,250,0.3)',
+  },
+  inputIcon: {
+    marginLeft: 16,
+  },
+  input: {
+    flex: 1,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-  },
-  passwordInput: {
-    flex: 1,
     fontSize: 16,
+    color: '#FFFFFF',
+  },
+  eyeIcon: {
+    paddingHorizontal: 16,
   },
   roleContainer: {
     flexDirection: 'row',
@@ -218,41 +273,43 @@ const styles = StyleSheet.create({
   },
   roleButton: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    paddingVertical: 20,
-    paddingHorizontal: 16,
     borderRadius: 12,
-    alignItems: 'center',
-    borderWidth: 2,
-    borderColor: '#E5E7EB',
-    gap: 8,
+    overflow: 'hidden',
   },
   roleButtonActive: {
-    borderColor: '#6366F1',
-    backgroundColor: '#EEF2FF',
+    // Active state handled by gradient
+  },
+  roleGradient: {
+    paddingVertical: 20,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    gap: 8,
+    borderRadius: 12,
   },
   roleText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#6B7280',
+    color: '#C4B5FD',
   },
   roleTextActive: {
-    color: '#6366F1',
+    color: '#FFFFFF',
   },
   registerButton: {
-    backgroundColor: '#6366F1',
-    paddingVertical: 16,
     borderRadius: 12,
-    alignItems: 'center',
+    overflow: 'hidden',
     marginTop: 8,
   },
-  registerButtonDisabled: {
-    opacity: 0.6,
+  buttonGradient: {
+    flexDirection: 'row',
+    paddingVertical: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
   },
   registerButtonText: {
     color: '#FFFFFF',
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   footer: {
     flexDirection: 'row',
@@ -262,11 +319,11 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 16,
-    color: '#6B7280',
+    color: '#C4B5FD',
   },
   footerLink: {
     fontSize: 16,
-    color: '#6366F1',
-    fontWeight: '600',
+    color: '#8B5CF6',
+    fontWeight: '700',
   },
 });
