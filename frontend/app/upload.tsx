@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, Image } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
@@ -10,13 +11,14 @@ export default function Upload() {
   
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [category, setCategory] = useState('course');
-  const [contentUrl, setContentUrl] = useState('');
+  const [category, setCategory] = useState('premium');
+  const [telegramGroupLink, setTelegramGroupLink] = useState('');
+  const [memberCount, setMemberCount] = useState('');
   const [price, setPrice] = useState('');
   const [thumbnail, setThumbnail] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const categories = ['course', 'video', 'movie', 'document'];
+  const categories = ['premium', 'exclusive', 'community', 'vip'];
 
   const pickImage = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -27,7 +29,7 @@ export default function Upload() {
     }
 
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      mediaTypes: ['images'],
       allowsEditing: true,
       aspect: [16, 9],
       quality: 0.5,
@@ -40,14 +42,21 @@ export default function Upload() {
   };
 
   const handleUpload = async () => {
-    if (!title || !description || !contentUrl || !price || !thumbnail) {
+    if (!title || !description || !telegramGroupLink || !price || !thumbnail || !memberCount) {
       Alert.alert('Error', 'Please fill all fields and select a thumbnail');
       return;
     }
 
     const priceNum = parseFloat(price);
+    const members = parseInt(memberCount);
+    
     if (isNaN(priceNum) || priceNum <= 0) {
       Alert.alert('Error', 'Please enter a valid price');
+      return;
+    }
+
+    if (isNaN(members) || members < 0) {
+      Alert.alert('Error', 'Please enter valid member count');
       return;
     }
 
@@ -58,11 +67,12 @@ export default function Upload() {
         description,
         category,
         thumbnail,
-        contentUrl,
+        telegramGroupLink,
+        memberCount: members,
         price: priceNum,
       });
 
-      Alert.alert('Success', 'Content uploaded successfully!', [
+      Alert.alert('Success', 'Group link created successfully!', [
         { text: 'OK', onPress: () => router.back() },
       ]);
     } catch (error: any) {
@@ -73,24 +83,27 @@ export default function Upload() {
   };
 
   return (
-    <KeyboardAvoidingView 
-      style={styles.container} 
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color="#111827" />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Upload Content</Text>
-        <View style={{ width: 24 }} />
-      </View>
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#1E1B4B', '#312E81']}
+        style={styles.header}
+      >
+        <View style={styles.headerContent}>
+          <TouchableOpacity onPress={() => router.back()}>
+            <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>Create Premium Group</Text>
+          <View style={{ width: 24 }} />
+        </View>
+      </LinearGradient>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.inputContainer}>
-          <Text style={styles.label}>Title *</Text>
+          <Text style={styles.label}>Group Title *</Text>
           <TextInput
             style={styles.input}
-            placeholder="Enter content title"
+            placeholder="e.g. Crypto Trading Signals VIP"
+            placeholderTextColor="#9CA3AF"
             value={title}
             onChangeText={setTitle}
           />
@@ -100,7 +113,8 @@ export default function Upload() {
           <Text style={styles.label}>Description *</Text>
           <TextInput
             style={[styles.input, styles.textArea]}
-            placeholder="Describe your content"
+            placeholder="Describe what members will get..."
+            placeholderTextColor="#9CA3AF"
             value={description}
             onChangeText={setDescription}
             multiline
@@ -133,53 +147,80 @@ export default function Upload() {
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.label}>Content URL *</Text>
-          <Text style={styles.hint}>YouTube, Google Drive, or any video link</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="https://youtube.com/watch?v=..."
-            value={contentUrl}
-            onChangeText={setContentUrl}
-            autoCapitalize="none"
-          />
+          <Text style={styles.label}>Telegram Group Link *</Text>
+          <Text style={styles.hint}>Private group invite link</Text>
+          <View style={styles.linkInput}>
+            <Ionicons name="paper-plane" size={20} color="#8B5CF6" />
+            <TextInput
+              style={styles.linkTextInput}
+              placeholder="https://t.me/+xxxxxx"
+              placeholderTextColor="#9CA3AF"
+              value={telegramGroupLink}
+              onChangeText={setTelegramGroupLink}
+              autoCapitalize="none"
+            />
+          </View>
+        </View>
+
+        <View style={styles.row}>
+          <View style={[styles.inputContainer, styles.halfWidth]}>
+            <Text style={styles.label}>Members Count</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="500"
+              placeholderTextColor="#9CA3AF"
+              value={memberCount}
+              onChangeText={setMemberCount}
+              keyboardType="numeric"
+            />
+          </View>
+
+          <View style={[styles.inputContainer, styles.halfWidth]}>
+            <Text style={styles.label}>Price (₹) *</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="299"
+              placeholderTextColor="#9CA3AF"
+              value={price}
+              onChangeText={setPrice}
+              keyboardType="numeric"
+            />
+          </View>
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.label}>Price (₹) *</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="299"
-            value={price}
-            onChangeText={setPrice}
-            keyboardType="numeric"
-          />
-        </View>
-
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Thumbnail *</Text>
+          <Text style={styles.label}>Group Thumbnail *</Text>
           <TouchableOpacity style={styles.imagePicker} onPress={pickImage}>
             {thumbnail ? (
               <Image source={{ uri: thumbnail }} style={styles.thumbnailPreview} />
             ) : (
               <View style={styles.imagePickerPlaceholder}>
-                <Ionicons name="image" size={48} color="#D1D5DB" />
-                <Text style={styles.imagePickerText}>Tap to select thumbnail</Text>
+                <Ionicons name="image" size={48} color="#8B5CF6" />
+                <Text style={styles.imagePickerText}>Tap to select image</Text>
               </View>
             )}
           </TouchableOpacity>
         </View>
 
         <TouchableOpacity 
-          style={[styles.uploadButton, loading && styles.uploadButtonDisabled]}
+          style={styles.uploadButton}
           onPress={handleUpload}
           disabled={loading}
         >
-          <Text style={styles.uploadButtonText}>
-            {loading ? 'Uploading...' : 'Upload Content'}
-          </Text>
+          <LinearGradient
+            colors={loading ? ['#6B7280', '#4B5563'] : ['#8B5CF6', '#7C3AED']}
+            style={styles.buttonGradient}
+          >
+            <Ionicons name="checkmark-circle" size={24} color="#FFFFFF" />
+            <Text style={styles.uploadButtonText}>
+              {loading ? 'Creating...' : 'Create Group'}
+            </Text>
+          </LinearGradient>
         </TouchableOpacity>
+
+        <View style={{ height: 40 }} />
       </ScrollView>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -189,18 +230,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#F9FAFB',
   },
   header: {
+    paddingTop: 60,
+    paddingBottom: 20,
+  },
+  headerContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 24,
-    paddingTop: 60,
-    paddingBottom: 16,
-    backgroundColor: '#FFFFFF',
   },
   headerTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#111827',
+    color: '#FFFFFF',
   },
   content: {
     flex: 1,
@@ -227,8 +269,9 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
     fontSize: 16,
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: '#E5E7EB',
+    color: '#111827',
   },
   textArea: {
     height: 120,
@@ -243,12 +286,12 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor: '#FFFFFF',
     marginRight: 8,
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: '#E5E7EB',
   },
   categoryChipActive: {
-    backgroundColor: '#6366F1',
-    borderColor: '#6366F1',
+    backgroundColor: '#8B5CF6',
+    borderColor: '#8B5CF6',
   },
   categoryText: {
     fontSize: 14,
@@ -257,6 +300,29 @@ const styles = StyleSheet.create({
   },
   categoryTextActive: {
     color: '#FFFFFF',
+  },
+  linkInput: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: '#E5E7EB',
+    gap: 12,
+  },
+  linkTextInput: {
+    flex: 1,
+    fontSize: 16,
+    color: '#111827',
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 16,
+  },
+  halfWidth: {
+    flex: 1,
   },
   imagePicker: {
     width: '100%',
@@ -271,33 +337,35 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: '#E5E7EB',
+    borderColor: '#DDD6FE',
     borderStyle: 'dashed',
     borderRadius: 12,
   },
   imagePickerText: {
     fontSize: 14,
-    color: '#9CA3AF',
+    color: '#8B5CF6',
     marginTop: 8,
+    fontWeight: '600',
   },
   thumbnailPreview: {
     width: '100%',
     height: '100%',
   },
   uploadButton: {
-    backgroundColor: '#6366F1',
-    paddingVertical: 16,
-    borderRadius: 12,
-    alignItems: 'center',
+    borderRadius: 16,
+    overflow: 'hidden',
     marginTop: 16,
-    marginBottom: 40,
   },
-  uploadButtonDisabled: {
-    opacity: 0.6,
+  buttonGradient: {
+    flexDirection: 'row',
+    paddingVertical: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
   },
   uploadButtonText: {
     color: '#FFFFFF',
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '700',
   },
 });
