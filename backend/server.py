@@ -68,7 +68,8 @@ class ContentUpdate(BaseModel):
     description: Optional[str] = None
     category: Optional[str] = None
     thumbnail: Optional[str] = None
-    contentUrl: Optional[str] = None
+    telegramGroupLink: Optional[str] = None
+    memberCount: Optional[int] = None
     price: Optional[float] = None
 
 class PurchaseRequest(BaseModel):
