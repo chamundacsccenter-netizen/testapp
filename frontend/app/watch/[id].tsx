@@ -69,7 +69,7 @@ export default function WatchContent() {
         colors={['#1E1B4B', '#312E81']}
         style={styles.centerContainer}
       >
-        <ActivityIndicator size=\"large\" color=\"#8B5CF6\" />
+        <ActivityIndicator size="large" color="#8B5CF6" />
       </LinearGradient>
     );
   }
@@ -83,7 +83,7 @@ export default function WatchContent() {
     >
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Ionicons name=\"arrow-back\" size={24} color=\"#FFFFFF\" />
+          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>{content.title}</Text>
         <View style={{ width: 24 }} />
