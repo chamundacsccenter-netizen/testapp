@@ -57,9 +57,10 @@ class UserLogin(BaseModel):
 class ContentCreate(BaseModel):
     title: str
     description: str
-    category: str  # "course", "video", "movie", "document"
+    category: str  # "course", "community", "premium", "exclusive"
     thumbnail: str  # base64 image
-    contentUrl: str
+    telegramGroupLink: str
+    memberCount: int
     price: float
 
 class ContentUpdate(BaseModel):
